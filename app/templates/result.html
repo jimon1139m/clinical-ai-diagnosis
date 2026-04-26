@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Result — MediAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>🩺 MediAI — Result</h1>
+  </header>
+  <main class="container">
+    <div class="result-card {% if disease != 'NORMAL' %}result-alert{% else %}result-ok{% endif %}">
+      <h2>Diagnosis: {{ disease }}</h2>
+      <p class="confidence">Confidence: <strong>{{ confidence }}%</strong></p>
+      {% if warning %}
+        <p class="warning">⚠️ Low confidence — please consult a doctor for accurate diagnosis.</p>
+      {% endif %}
+    </div>
+
+    {% if mode == 'xray' %}
+    <div class="gradcam-section card">
+      <h3>🔥 Grad-CAM Heatmap</h3>
+      <p>Highlighted region shows where the AI focused to make its prediction</p>
+      <div class="image-pair">
+        <div>
+          <p>Uploaded X-Ray</p>
+          <img src="{{ url_for('static', filename='uploads/' + uploaded_image) }}" alt="X-Ray">
+        </div>
+        <div>
+          <p>AI Focus Map</p>
+          <img src="data:image/png;base64,{{ heatmap }}" alt="Grad-CAM Heatmap">
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if mode == 'symptoms' %}
+    <div class="card">
+      <h3>Symptoms entered:</h3>
+      <p><em>{{ symptom_text }}</em></p>
+    </div>
+    {% endif %}
+
+    <div class="card">
+      <h3>All Probabilities</h3>
+      {% for disease_name, prob in all_probs.items() %}
+        <div class="prob-bar">
+          <span>{{ disease_name }}</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: {{ prob }}%"></div>
+          </div>
+          <span>{{ prob }}%</span>
+        </div>
+      {% endfor %}
+    </div>
+
+    <a href="/" class="btn-primary">← Try Another</a>
+  </main>
+  <footer>
+    <p>⚠️ Educational use only. Always consult a qualified doctor.</p>
+  </footer>
+</body>
+</html>

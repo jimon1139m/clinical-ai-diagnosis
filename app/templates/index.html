@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediAI — Medical Diagnosis System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>🩺 MediAI</h1>
+    <p>AI-Powered Medical Diagnosis | BCA Major Project</p>
+  </header>
+
+  <main class="container">
+    <!-- X-ray Upload Section -->
+    <section class="card">
+      <h2>📷 X-Ray Diagnosis</h2>
+      <p>Upload a chest X-ray to detect Pneumonia or Tuberculosis</p>
+      <form action="/predict-xray" method="POST" enctype="multipart/form-data">
+        <div class="upload-zone" id="drop-zone">
+          <input type="file" name="xray" id="xray-input" accept=".jpg,.jpeg,.png" required>
+          <label for="xray-input">
+            <span>📁 Click to upload X-ray or drag & drop</span>
+            <small>JPG, PNG up to 16MB</small>
+          </label>
+          <img id="preview" src="" alt="" style="display:none; max-width:200px; margin-top:10px;">
+        </div>
+        <button type="submit" class="btn-primary">🔍 Analyze X-Ray</button>
+      </form>
+    </section>
+
+    <!-- Symptom Checker Section -->
+    <section class="card">
+      <h2>💬 Symptom Checker</h2>
+      <p>Describe your symptoms in plain language</p>
+      <form action="/predict-symptoms" method="POST">
+        <textarea name="symptoms" rows="4" placeholder="e.g. I have fever, persistent cough, night sweats and weight loss for 2 weeks..." required></textarea>
+        <button type="submit" class="btn-secondary">🧠 Check Symptoms</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>⚠️ For educational purposes only. Consult a doctor for medical advice.</p>
+    <p>BCA AI/ML — 6th Semester Major Project | Guwahati</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

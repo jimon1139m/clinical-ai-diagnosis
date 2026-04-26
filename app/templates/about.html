@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About — MediAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>🩺 MediAI</h1>
+    <p>About the Project</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>About This System</h2>
+      <p>This AI-Powered Medical Diagnosis System is a BCA 6th-semester major project designed to assist in preliminary diagnosis.</p>
+      <ul>
+        <li><strong>Chest X-Ray Analysis:</strong> Uses a ResNet-50 Convolutional Neural Network (CNN) trained on thousands of clinical images.</li>
+        <li><strong>Symptom Checker:</strong> Uses Natural Language Processing (NLP) with TF-IDF and Logistic Regression to map symptoms to common diseases.</li>
+        <li><strong>Explainable AI:</strong> Implements Grad-CAM to highlight exactly which parts of an X-Ray the model analyzed to make its decision, promoting trust and transparency.</li>
+      </ul>
+      <br>
+      <a href="/" class="btn-primary">← Back Home</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>⚠️ For educational purposes only.</p>
+  </footer>
+</body>
+</html>
